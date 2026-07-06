@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Tesla Drive Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen py-10 px-4">
+    <div class="max-w-4xl mx-auto">
+        
+        <div class="flex justify-between items-center mb-8 border-b border-gray-200 pb-5">
+            <div>
+                <h1 class="text-2xl font-black text-gray-900 tracking-tight uppercase">Tesla Drive Logger</h1>
+                <p class="text-sm text-gray-500 mt-1">Track multi-trip daily usage • Local Browser Storage</p>
+            </div>
+            <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded-full">Offline-Ready</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            <div class="md:col-span-1 bg-white p-6 rounded-xl shadow-sm border border-gray-100 h-fit">
+                <h2 class="text-lg font-bold text-gray-800 mb-4">Log a Drive</h2>
+                <form id="driveForm" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-500 uppercase">Date</label>
+                        <input type="date" id="logDate" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-500 uppercase">Purpose / Destination</label>
+                        <input type="text" id="purpose" placeholder="e.g., Commute, Grocery, Road Trip" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border text-sm">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-500 uppercase">Start Odo (km)</label>
+                            <input type="number" id="startOdo" step="0.1" placeholder="Start" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-500 uppercase">End Odo (km)</label>
+                            <input type="number" id="endOdo" step="0.1" placeholder="End" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border text-sm">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-500 uppercase">End Battery %</label>
+                            <input type="number" id="batteryEnd" max="100" min="0" placeholder="e.g. 72" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-500 uppercase">Charging Cost ($)</label>
+                            <input type="number" id="chargeCost" step="0.01" value="0.00" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border text-sm">
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full bg-gray-900 text-white p-2.5 rounded-md font-semibold text-sm hover:bg-gray-800 transition mt-2">
+                        Log This Drive
+                    </button>
+                </form>
+            </div>
+
+            <div class="md:col-span-2 space-y-6">
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm">
+                        <p class="text-xs font-medium text-gray-400 uppercase">Total Trips</p>
+                        <p id="statTrips" class="text-xl font-bold text-gray-800 mt-1">0</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm">
+                        <p class="text-xs font-medium text-gray-400 uppercase">Total Distance</p>
+                        <p id="statDistance" class="text-xl font-bold text-blue-600 mt-1">0 km</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm">
+                        <p class="text-xs font-medium text-gray-400 uppercase">Total Cost</p>
+                        <p id="statSpend" class="text-xl font-bold text-green-600 mt-1">$0.00</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+                    <div class="p-4 border-b border-gray-100 bg-gray-50 flex justify-between items-center">
